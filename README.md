@@ -4,6 +4,8 @@ Turn PDFs, articles, transcripts, and notes into a shared wiki that your AI agen
 
 Works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode, OpenClaw, Pi, OMP, and Hermes. [Read the documentation](https://praneybehl.github.io/llm-wiki-plugin/).
 
+> **Korean-enabled fork.** This is `llm-wiki-ko`, a fork of [`praneybehl/llm-wiki-plugin`](https://github.com/praneybehl/llm-wiki-plugin) maintained by [moongtaeng](https://github.com/moongtaeng), based on upstream **v3.2.0**. It adds Hangul BM25 tokenization and a multilingual embedding default so Korean wikis work without extra configuration. These changes are deliberately not sent upstream; everything else tracks upstream releases.
+
 ## What is LLM Wiki?
 
 AI agents are good at the task in front of them, but a new session starts with limited context. LLM Wiki gives them a shared memory that can live in one personal wiki across all projects or inside a specific project.
@@ -45,11 +47,22 @@ Plugin/skill installation copies all agent-facing commands and bundled tools. Wi
 The native path: the skill, the nine `/wiki:*` slash commands, and the marketplace manifest all ship in one install.
 
 ```
-/plugin marketplace add praneybehl/llm-wiki-plugin
-/plugin install llm-wiki@llm-wiki
+/plugin marketplace add moongtaeng/llm-wiki-plugin
+/plugin install llm-wiki-ko@llm-wiki-ko
 ```
 
 Once installed, the plugin works in any project. Installation does not decide where your wiki lives.
+
+### GitHub Copilot CLI
+
+Copilot CLI resolves `marketplace.json` and `plugin.json` from `.claude-plugin/` as one of its documented manifest locations, so the same install works with no extra manifest file.
+
+```
+copilot plugin marketplace add moongtaeng/llm-wiki-plugin
+copilot plugin install llm-wiki-ko@llm-wiki-ko
+```
+
+Copilot loads the bundled `llm-wiki` skill and triggers it from natural language. The nine `/wiki:*` slash commands are Claude Code-specific and do not surface in Copilot.
 
 ### Other coding agents — skill only
 

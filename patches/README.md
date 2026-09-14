@@ -1,5 +1,10 @@
 # Local patches (fork-only)
 
+> **Legacy path.** 이 fork가 자체 마켓플레이스(`moongtaeng/llm-wiki-plugin`, 플러그인 `llm-wiki-ko`)로
+> 배포되면서, 아래 패치 내용은 이미 이 저장소 소스에 직접 반영되어 있다. 이 fork에서 설치하는 경우
+> `scripts/apply-local-patches.sh`를 돌릴 필요가 없다. 아래 절차는 **upstream 플러그인을 설치한 뒤
+> 그 캐시를 덧씌우는** 예전 방식에만 해당한다. 문서는 각 변경의 근거를 남기기 위해 보존한다.
+
 이 디렉토리는 upstream `llm-wiki-plugin`(원본: `praneybehl/llm-wiki-plugin`)에 올리지 않고
 이 fork에서만 유지하는 로컬 패치를 보관한다.
 

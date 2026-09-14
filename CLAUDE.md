@@ -57,11 +57,11 @@ Also plain `unittest` files runnable directly: `python3 eval/retrieval/test_sear
 ### Local plugin development loop
 ```
 /plugin marketplace add /absolute/path/to/llm-wiki-plugin
-/plugin install llm-wiki@llm-wiki
+/plugin install llm-wiki-ko@llm-wiki-ko
 ```
 After edits: `/plugin marketplace update` then reinstall. No build step — skill, commands, and scripts run as-is from the filesystem.
 
-This fork carries local patches (Korean/multilingual retrieval support) that live outside the installed plugin cache and do not survive `/plugin marketplace update` on their own — see `patches/README.md`. Run `scripts/apply-local-patches.sh` after every marketplace update/reinstall.
+This fork's Korean/multilingual retrieval changes are committed directly to the source (`skills/llm-wiki/scripts/wiki_search.py`), so installing from this fork's own marketplace (`moongtaeng/llm-wiki-plugin`) requires no post-install patching. `patches/` and `scripts/apply-local-patches.sh` survive only for the older workflow of installing *upstream's* plugin and patching its cache afterwards — see `patches/README.md`.
 
 ### Paperclip sub-plugin (`integrations/paperclip/plugin/`)
 Has its own `package.json`, `esbuild.config.mjs`, `vitest.config.ts` — treat it as an independent Node/TS project when working there; check its own README/scripts rather than assuming root commands apply.

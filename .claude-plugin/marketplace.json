@@ -1,23 +1,23 @@
 {
-  "name": "llm-wiki",
+  "name": "llm-wiki-ko",
   "owner": {
-    "name": "Praney Behl"
+    "name": "moongtaeng"
   },
   "metadata": {
-    "description": "Durable agent knowledge with local hybrid retrieval and optional experience-driven, evaluated skill improvements.",
-    "version": "3.2.0"
+    "description": "Korean-enabled fork of LLM Wiki: durable agent knowledge with local hybrid retrieval that tokenizes Hangul and embeds multilingually by default.",
+    "version": "3.2.0-ko.1"
   },
   "plugins": [
     {
-      "name": "llm-wiki",
+      "name": "llm-wiki-ko",
       "source": "./",
-      "description": "Build a shared Markdown wiki with local hybrid search, cited evidence and a compiled graph. Capture task experience and evaluate skill improvements with explicit apply/rollback. Includes the llm-wiki skill and nine /wiki:* commands.",
-      "version": "3.2.0",
+      "description": "Build a shared Markdown wiki with local hybrid search, cited evidence and a compiled graph — with Hangul BM25 tokenization and a multilingual embedding default so Korean wikis work out of the box. Capture task experience and evaluate skill improvements with explicit apply/rollback. Includes the llm-wiki skill and nine /wiki:* commands.",
+      "version": "3.2.0-ko.1",
       "author": {
-        "name": "Praney Behl"
+        "name": "moongtaeng"
       },
-      "homepage": "https://github.com/praneybehl/llm-wiki-plugin",
-      "repository": "https://github.com/praneybehl/llm-wiki-plugin",
+      "homepage": "https://github.com/moongtaeng/llm-wiki-plugin",
+      "repository": "https://github.com/moongtaeng/llm-wiki-plugin",
       "license": "MIT",
       "category": "productivity",
       "keywords": [
@@ -25,7 +25,10 @@
         "wiki",
         "notes",
         "research",
-        "second-brain"
+        "second-brain",
+        "korean",
+        "hangul",
+        "multilingual"
       ]
     }
   ]

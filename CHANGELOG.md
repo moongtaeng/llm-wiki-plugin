@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [3.2.0-ko.1] - 2026-09-15
+
+First release of the `llm-wiki-ko` fork, based on upstream v3.2.0.
+
+### Added
+- Hangul BM25 tokenization in `wiki_search.py`, so Korean text produces tokens instead of matching nothing.
+- Multilingual embedding default (`intfloat/multilingual-e5-large`), overridable with `FASTEMBED_MODEL`.
+- Explicit `commands` path in `plugin.json` for Copilot CLI legacy-plugin discovery.
+- Install instructions for GitHub Copilot CLI alongside the Claude Code ones.
+
+### Changed
+- Plugin and marketplace renamed to `llm-wiki-ko` so the fork coexists with the upstream marketplace instead of colliding on name.
+- Manifest owner, author, homepage and repository now point at `moongtaeng/llm-wiki-plugin`. The upstream MIT copyright notice is retained in `LICENSE`, with the fork's own notice added alongside it.
+
+### Removed
+- `docs/public/google8ab14a74328d7cc1.html`, the upstream owner's Google Search Console verification file, which has no meaning in this fork.
+
 ## [3.2.0] - 2026-09-13
 
 ### Added

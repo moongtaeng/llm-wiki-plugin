@@ -1,13 +1,14 @@
 {
-  "name": "llm-wiki",
-  "version": "3.2.0",
-  "description": "Build a shared Markdown knowledge base with local hybrid search and an optional evidence-linked workflow to capture task lessons, evaluate skill improvements, and apply or roll back tested changes.",
+  "name": "llm-wiki-ko",
+  "version": "3.2.0-ko.1",
+  "description": "Korean-enabled fork of LLM Wiki. Build a shared Markdown knowledge base with local hybrid search that tokenizes Hangul and embeds with a multilingual model by default, plus an optional evidence-linked workflow to capture task lessons, evaluate skill improvements, and apply or roll back tested changes.",
   "author": {
-    "name": "Praney Behl"
+    "name": "moongtaeng"
   },
   "license": "MIT",
-  "homepage": "https://github.com/praneybehl/llm-wiki-plugin",
-  "repository": "https://github.com/praneybehl/llm-wiki-plugin",
+  "homepage": "https://github.com/moongtaeng/llm-wiki-plugin",
+  "repository": "https://github.com/moongtaeng/llm-wiki-plugin",
+  "commands": "commands",
   "keywords": [
     "knowledge-base",
     "wiki",
@@ -17,6 +18,9 @@
     "obsidian",
     "markdown",
     "rag-alternative",
-    "llm-wiki"
+    "llm-wiki",
+    "korean",
+    "hangul",
+    "multilingual"
   ]
 }
