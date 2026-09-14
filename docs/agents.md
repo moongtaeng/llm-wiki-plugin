@@ -7,7 +7,7 @@ description: Which coding agents support the llm-wiki skill, how to install for 
 
 # Agents
 
-The `llm-wiki` skill uses the standard [agentskills.io](https://agentskills.io) format, so it runs in every agent below. All eight bundled tools are available through the installed skill: init/runtime setup, hybrid or lexical search, structural lint, stats, graph lint, graph extraction, and graph query. Dependency-bearing scripts use pinned PEP 723 environments through `uv run --script`.
+The `llm-wiki` skill uses the standard [agentskills.io](https://agentskills.io) format, so it runs in every agent below. The wiki operations are available through the installed skill: init/runtime setup, hybrid or lexical search, structural lint, stats, graph lint, graph extraction, and graph query. Dependency-bearing scripts use pinned PEP 723 environments through `uv run --script`.
 
 ## Support matrix
 
@@ -21,6 +21,7 @@ The `llm-wiki` skill uses the standard [agentskills.io](https://agentskills.io) 
 | OpenClaw | `openclaw` | auto-exposed as a user command | ✅ |
 | Pi Agent | `pi` | `/skill:llm-wiki` or natural language | ✅ |
 | OMP ("Oh My Pi") | manual (see below) | natural language (skills auto-surface via `skill://`) | ✅ |
+| Hermes Agent | manual (see below) | natural language | ✅ |
 
 OpenCode also reads `.claude/skills/` and `~/.claude/skills/`, so a Claude Code install works there without a second install.
 
@@ -59,7 +60,7 @@ ln -s "$(pwd)/llm-wiki-plugin/skills/llm-wiki" ~/.hermes/skills/llm-wiki
 
 ## Agent-memory file
 
-After a wiki is bootstrapped, add a short stanza to the project's agent-memory file so the agent remembers the wiki in future sessions without being re-told. The right file depends on the agent:
+After a wiki is bootstrapped, add a short stanza so the agent remembers its location. Put a stable user-level path such as `~/wiki/` in the agent's global instructions for one personal wiki across projects, or a relative path in the project's memory file for a project-only wiki. The filename depends on the agent:
 
 | Agent | Memory file |
 | --- | --- |
@@ -72,8 +73,12 @@ After a wiki is bootstrapped, add a short stanza to the project's agent-memory f
 | OpenClaw | `AGENTS.md` |
 | OMP (Oh My Pi) | `AGENTS.md` |
 
-Running multiple agents in one project? Prefer `AGENTS.md` as the canonical file and symlink `CLAUDE.md` to it. The skill never writes a memory file without your approval. The canonical stanza (and a three-line short variant) lives in `skills/llm-wiki/references/agent-memory-integration.md`.
+Running multiple agents? Prefer `AGENTS.md` as the canonical file where supported and symlink `CLAUDE.md` to it. The skill never writes a memory file without your approval. Global and project stanza variants live in `skills/llm-wiki/references/agent-memory-integration.md`.
 
 ::: info
 Slash commands are Claude Code–only. Everywhere else, invoke the skill by natural language: "add this paper to the wiki", "what does the wiki say about X", "lint the wiki". The wiki itself is agent-agnostic — ingest with one agent, query with another.
 :::
+
+## Experience and procedure improvements
+
+All listed skill-compatible agents can run `/wiki:learn` and `/wiki:evolve` workflows through natural language using the installed `references/evolution-workflow.md` and `scripts/wiki_evolve.py`. Only Claude Code has the literal slash commands. Capture and lifecycle tooling use Python stdlib. The shared evaluation adapter includes all nine hosts. Their installed versions, authentication, permitted tools and reported accounting differ; see the evolution execution requirements and live-study report. No new agent integration is required to capture lessons. See [Learning and skill evolution](/evolution).
