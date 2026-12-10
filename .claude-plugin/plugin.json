@@ -1,7 +1,7 @@
 {
   "name": "llm-wiki-ko",
-  "version": "3.2.0-ko.1",
-  "description": "Korean-enabled fork of LLM Wiki. Build a shared Markdown knowledge base with local hybrid search that tokenizes Hangul and embeds with a multilingual model by default, plus an optional evidence-linked workflow to capture task lessons, evaluate skill improvements, and apply or roll back tested changes.",
+  "version": "4.0.1-ko.1",
+  "description": "Korean-enabled fork of LLM Wiki. Build a shared Markdown knowledge base with local hybrid search that tokenizes Hangul and embeds with a multilingual model by default, or an optional hosted Cloudflare wiki over MCP, plus an optional evidence-linked workflow to capture task lessons, evaluate skill improvements, and apply or roll back tested changes.",
   "author": {
     "name": "moongtaeng"
   },

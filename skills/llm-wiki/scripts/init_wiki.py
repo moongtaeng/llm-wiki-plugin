@@ -85,12 +85,13 @@ def copy_template(src: Path, dst: Path, substitutions: dict | None = None) -> bo
     """Copy a template file to dst. Returns True if file was created, False if it already existed."""
     if dst.exists():
         return False
-    text = src.read_text()
+    # Fork-local: explicit UTF-8 so init works under a cp949 (Korean Windows) locale.
+    text = src.read_text(encoding="utf-8")
     if substitutions:
         for key, value in substitutions.items():
             text = text.replace(key, value)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_text(text)
+    dst.write_text(text, encoding="utf-8")
     return True
 
 

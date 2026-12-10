@@ -12,7 +12,7 @@ Four surface areas make up the plugin:
 - `commands/wiki/*.md` — the seven `/wiki:*` slash command manifests (thin wrappers that point Claude at the skill workflow).
 - `docs/` — VitePress documentation site (separate from the plugin runtime).
 
-There is also `integrations/paperclip/plugin/` — a separate TypeScript/Node sub-project (a Paperclip UI plugin) with its own `package.json`, tests, and build.
+There is also `server/` — a separate TypeScript/Cloudflare Workers sub-project (the optional v4 hosted wiki, reached from the skill via `wiki_remote.py`) with its own `package.json`, tests, and build. Upstream removed the old Paperclip integration in v4.0.0.
 
 ## Commands
 
@@ -63,8 +63,11 @@ After edits: `/plugin marketplace update` then reinstall. No build step — skil
 
 This fork's Korean/multilingual retrieval changes are committed directly to the source (`skills/llm-wiki/scripts/wiki_search.py`), so installing from this fork's own marketplace (`moongtaeng/llm-wiki-plugin`) requires no post-install patching. `patches/` and `scripts/apply-local-patches.sh` survive only for the older workflow of installing *upstream's* plugin and patching its cache afterwards — see `patches/README.md`.
 
-### Paperclip sub-plugin (`integrations/paperclip/plugin/`)
-Has its own `package.json`, `esbuild.config.mjs`, `vitest.config.ts` — treat it as an independent Node/TS project when working there; check its own README/scripts rather than assuming root commands apply.
+### Hosted server (`server/`)
+Has its own `package.json`, `wrangler.jsonc`, `vitest.config.ts` (`npm test`, `npm run typecheck`) — treat it as an independent Node/TS project when working there; check its own README rather than assuming root commands apply. Its tokenizer (`server/src/core/frontmatter.ts`) and embedding model (`server/src/core/vectors.ts`) are still upstream's English-only defaults; the fork's Korean changes cover the local `wiki_search.py` path only.
+
+### Branch model
+`fmain` mirrors `upstream/main` (fast-forward only, never commit to it). `develop` merges `fmain` and carries the Korean changes. `main` is the release branch, merged from `develop`. `upstream` is read-only.
 
 ## Architecture
 
