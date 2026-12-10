@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Rebased the `llm-wiki-ko` fork onto upstream v4.0.1. The Hangul BM25 tokenizer and multilingual embedding default carry over unchanged into the local `wiki_search.py`.
 
+### Fixed
+- `init_wiki.py` reads and writes templates as UTF-8, so `/wiki:init` no longer crashes with `UnicodeDecodeError` under a cp949 (Korean Windows) locale.
+
 ## [3.2.0-ko.1] - 2026-09-15
 
 First release of the `llm-wiki-ko` fork, based on upstream v3.2.0.
